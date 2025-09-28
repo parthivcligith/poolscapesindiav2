@@ -51,13 +51,31 @@ export default function HeroSection() {
         .animate-zoom {
           animation: zoom 25s ease-in-out infinite;
         }
+
+        @keyframes marquee {
+          0% {
+            transform: translateX(100%);
+          }
+          100% {
+            transform: translateX(-100%);
+          }
+        }
+        .marquee {
+          display: inline-block;
+          white-space: nowrap;
+          animation: marquee 20s linear infinite;
+        }
+        .marquee-container:hover .marquee {
+          animation-play-state: paused; /* pause on hover */
+        }
       `}</style>
 
       {/* Overlay */}
       <div className="absolute inset-0 z-[1] bg-gradient-to-b from-black/30 via-black/10 to-black/30" />
 
       {/* Centered content */}
-      <div className="container mx-auto px-3 sm:px-4 md:px-6 relative z-20 min-h-screen flex items-center justify-center">
+      <div className="container mx-auto px-3 sm:px-4 md:px-6 relative z-20 min-h-screen flex flex-col items-center justify-start pt-24 sm:pt-32 md:pt-40">
+
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -71,8 +89,6 @@ export default function HeroSection() {
             max-w-xs sm:max-w-md md:max-w-2xl lg:max-w-4xl
           "
         >
-
-
           {/* Top badges */}
           <motion.div
             className="flex justify-center items-center gap-4 sm:gap-6 mb-6 sm:mb-8 flex-wrap"
@@ -105,9 +121,9 @@ export default function HeroSection() {
             <span className="block text-luxury-gradient">Outdoor Oasis</span>
           </motion.h1>
 
-          {/* Subtitle */}
+          {/* Subtitle - hidden on mobile */}
           <motion.p
-            className="text-base sm:text-lg md:text-2xl text-gray-600 mb-6 sm:mb-8 max-w-3xl mx-auto leading-relaxed"
+            className="hidden sm:block text-base sm:text-lg md:text-2xl text-gray-600 mb-6 sm:mb-8 max-w-3xl mx-auto leading-relaxed"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.6 }}
@@ -153,9 +169,9 @@ export default function HeroSection() {
             </motion.div>
           </motion.div>
 
-          {/* Stats */}
+          {/* Stats - hidden on mobile */}
           <motion.div
-            className="grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-8 max-w-2xl mx-auto"
+            className="hidden sm:grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-8 max-w-2xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 1.0 }}
@@ -175,6 +191,59 @@ export default function HeroSection() {
           </motion.div>
         </motion.div>
       </div>
+
+      {/* Marquee at bottom */}
+      <div className="absolute bottom-0 left-0 right-0 z-30 bg-white/80 backdrop-blur-md border-t border-primary/20 overflow-hidden">
+        <div className="relative flex w-max animate-marquee py-3">
+          {[
+            "Luxury Pool Designs",
+            "Custom Outdoor Living",
+            "100% Client Satisfaction",
+            "Elevate Your Lifestyle",
+            "Award-Winning Craftsmanship",
+          ].map((text, idx) => (
+            <span
+              key={idx}
+              className="mx-3 px-5 py-1 bg-white rounded-full shadow-md text-primary font-medium whitespace-nowrap"
+            >
+              {text}
+            </span>
+          ))}
+
+          {/* Duplicate for seamless loop */}
+          {[
+            "Luxury Pool Designs",
+            "Custom Outdoor Living",
+            "100% Client Satisfaction",
+            "Elevate Your Lifestyle",
+            "Award-Winning Craftsmanship",
+          ].map((text, idx) => (
+            <span
+              key={`dup-${idx}`}
+              className="mx-3 px-5 py-1 bg-white rounded-full shadow-md text-primary font-medium whitespace-nowrap"
+            >
+              {text}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <style jsx>{`
+        @keyframes marquee {
+          0% {
+            transform: translateX(0);
+          }
+          100% {
+            transform: translateX(-50%);
+          }
+        }
+        .animate-marquee {
+          display: flex;
+          animation: marquee 25s linear infinite;
+        }
+      `}</style>
+
+
 
       {/* Decorative circles */}
       <div className="absolute inset-0 opacity-10 pointer-events-none z-10">
